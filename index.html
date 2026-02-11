@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>My Universe - For Hartoo 👸❤️</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Custom Cursor (Desktop Only) -->
+    <div class="custom-cursor"></div>
+    <div class="cursor-glow"></div>
+
+    <!-- Audio Player -->
+    <div class="audio-player hidden">
+        <div class="audio-controls">
+            <button class="audio-toggle">
+                <span class="play-icon">▶</span>
+                <span class="pause-icon hidden">⏸</span>
+            </button>
+            <div class="audio-info">
+                <div class="audio-title">Ordinary - Alex Warren</div>
+                <div class="audio-progress">
+                    <div class="audio-progress-bar"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gate Section -->
+    <section id="gate" class="section active">
+        <canvas id="gate-canvas"></canvas>
+        <div class="gate-content">
+            <h1 class="gate-title fade-in">Before you enter my universe…</h1>
+            <p class="gate-subtitle fade-in-delay">Tell me the day the most beautiful soul was born.</p>
+            <div class="date-input-container fade-in-delay-2">
+                <input type="text" id="date-input" placeholder="DD/MM/YYYY" maxlength="10" autocomplete="off">
+                <div class="input-hint hidden">Need a hint?</div>
+                <div class="hint-text hidden">The day the world became brighter.</div>
+            </div>
+            <button id="gate-button" class="cosmic-button">Open The Stars</button>
+            <div class="error-message hidden">Almost… try again, my star ✨</div>
+        </div>
+    </section>
+
+    <!-- Warp Speed Section -->
+    <section id="warp" class="section">
+        <canvas id="warp-canvas"></canvas>
+        <div class="warp-text">
+            <p class="whisper-text">And just like that…the universe began.</p>
+        </div>
+    </section>
+
+    <!-- Main Galaxy Section -->
+    <section id="galaxy" class="section">
+        <canvas id="galaxy-canvas"></canvas>
+        <div class="galaxy-content">
+            <div id="name-container" class="name-container">
+                <h1 class="particle-name">Hartoo 👸❤️</h1>
+            </div>
+            <p class="galaxy-subtitle">You are not ordinary.<br>You are my universe.</p>
+            <div class="scroll-indicator">
+                <span>Scroll to explore</span>
+                <div class="scroll-arrow">↓</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Heart Transformation Section -->
+    <section id="heart-section" class="section">
+        <canvas id="heart-canvas"></canvas>
+        <div class="heart-content">
+            <h2 class="heart-title">My universe beats for you.</h2>
+        </div>
+    </section>
+
+    <!-- Ring Section -->
+    <section id="ring-section" class="section">
+        <canvas id="ring-canvas"></canvas>
+        <div class="ring-content">
+            <h2 class="ring-title">If the universe had a promise,<br>it would look like this.</h2>
+            <div class="ring-click-hint">Click the ring ✨</div>
+        </div>
+    </section>
+
+    <!-- Love Letter Section -->
+    <section id="letter-section" class="section">
+        <canvas id="letter-canvas"></canvas>
+        <div class="letter-content">
+            <div class="letter-panel">
+                <div class="letter-text" id="letter-text"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final Unlock Section -->
+    <section id="unlock-section" class="section">
+        <canvas id="unlock-canvas"></canvas>
+        <div class="unlock-content">
+            <button id="unlock-button" class="cosmic-button pulse">Unlock My Heart</button>
+        </div>
+    </section>
+
+    <!-- Final Message Section -->
+    <section id="final-section" class="section hidden">
+        <canvas id="final-canvas"></canvas>
+        <div class="final-content">
+            <div class="final-message">
+                <h1 class="final-name">Hartoo,</h1>
+                <p class="final-text">
+                    You are my gravity.<br>
+                    My peace.<br>
+                    My miracle.<br>
+                    My forever.
+                </p>
+                <div class="final-wishes">
+                    Happy Birthday & Happy Valentine's Day 👸❤️
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Three.js & GSAP -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

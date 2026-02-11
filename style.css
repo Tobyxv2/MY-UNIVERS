@@ -1,0 +1,618 @@
+/* ========================================
+   GLOBAL DESIGN SYSTEM
+   ======================================== */
+
+:root {
+    --space-black: #050510;
+    --cosmic-purple: #8b5cf6;
+    --neon-pink: #ff006e;
+    --soft-gold: #ffd700;
+    --stardust-white: #ffffff;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--space-black);
+    color: var(--stardust-white);
+    overflow-x: hidden;
+    cursor: none;
+}
+
+/* Mobile: Show default cursor */
+@media (max-width: 768px) {
+    body {
+        cursor: auto;
+    }
+}
+
+/* ========================================
+   CUSTOM CURSOR (Desktop Only)
+   ======================================== */
+
+.custom-cursor,
+.cursor-glow {
+    position: fixed;
+    pointer-events: none;
+    z-index: 10000;
+    display: none;
+}
+
+@media (min-width: 769px) {
+    .custom-cursor,
+    .cursor-glow {
+        display: block;
+    }
+}
+
+.custom-cursor {
+    width: 10px;
+    height: 10px;
+    background: var(--neon-pink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s;
+}
+
+.cursor-glow {
+    width: 40px;
+    height: 40px;
+    background: radial-gradient(circle, rgba(255, 0, 110, 0.3) 0%, transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.3s, height 0.3s;
+}
+
+/* ========================================
+   AUDIO PLAYER
+   ======================================== */
+
+.audio-player {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 9999;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 50px;
+    padding: 15px 25px;
+    transition: all 0.3s ease;
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+.audio-player:not(.hidden) {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.audio-toggle {
+    background: var(--neon-pink);
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 14px;
+    transition: all 0.3s ease;
+}
+
+.audio-toggle:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 20px var(--neon-pink);
+}
+
+.audio-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 200px;
+}
+
+.audio-title {
+    font-size: 12px;
+    font-weight: 500;
+}
+
+.audio-progress {
+    width: 100%;
+    height: 4px;
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.audio-progress-bar {
+    height: 100%;
+    background: linear-gradient(90deg, var(--neon-pink), var(--cosmic-purple));
+    width: 0%;
+    transition: width 0.1s linear;
+}
+
+@media (max-width: 768px) {
+    .audio-player {
+        top: 10px;
+        right: 10px;
+        padding: 10px 15px;
+    }
+    
+    .audio-info {
+        min-width: 150px;
+    }
+    
+    .audio-title {
+        font-size: 10px;
+    }
+    
+    .audio-toggle {
+        width: 35px;
+        height: 35px;
+        font-size: 12px;
+    }
+}
+
+/* ========================================
+   SECTIONS
+   ======================================== */
+
+.section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.section.active {
+    display: flex;
+}
+
+canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+/* ========================================
+   GATE SECTION
+   ======================================== */
+
+.gate-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+    max-width: 600px;
+}
+
+.gate-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeInUp 1s ease forwards;
+}
+
+.gate-subtitle {
+    font-size: clamp(1rem, 3vw, 1.3rem);
+    margin-bottom: 40px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+    font-weight: 300;
+}
+
+.date-input-container {
+    margin-bottom: 30px;
+    opacity: 0;
+    animation: fadeInUp 1s ease 1s forwards;
+}
+
+#date-input {
+    width: 100%;
+    max-width: 300px;
+    padding: 20px 30px;
+    font-size: clamp(1rem, 3vw, 1.2rem);
+    text-align: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 2px solid var(--glass-border);
+    border-radius: 50px;
+    color: var(--stardust-white);
+    font-family: 'Poppins', sans-serif;
+    transition: all 0.3s ease;
+    outline: none;
+}
+
+#date-input:focus {
+    border-color: var(--neon-pink);
+    box-shadow: 0 0 30px rgba(255, 0, 110, 0.3);
+}
+
+#date-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.input-hint {
+    margin-top: 20px;
+    font-size: 0.9rem;
+    color: var(--cosmic-purple);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.input-hint:hover {
+    color: var(--neon-pink);
+    transform: scale(1.05);
+}
+
+.hint-text {
+    margin-top: 10px;
+    font-size: 0.95rem;
+    color: var(--soft-gold);
+    font-style: italic;
+    animation: glow 2s ease-in-out infinite;
+}
+
+.cosmic-button {
+    padding: 18px 50px;
+    font-size: clamp(1rem, 2.5vw, 1.1rem);
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--neon-pink), var(--cosmic-purple));
+    border: none;
+    border-radius: 50px;
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    box-shadow: 0 10px 30px rgba(255, 0, 110, 0.3);
+}
+
+.cosmic-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(255, 0, 110, 0.5);
+}
+
+.cosmic-button.pulse {
+    animation: pulse 2s ease-in-out infinite;
+}
+
+.error-message {
+    margin-top: 20px;
+    color: var(--neon-pink);
+    font-size: 0.95rem;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.error-message:not(.hidden) {
+    opacity: 1;
+    animation: shake 0.5s ease;
+}
+
+/* ========================================
+   WARP SECTION
+   ======================================== */
+
+.warp-text {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+.whisper-text {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    font-style: italic;
+    opacity: 0;
+    animation: fadeIn 2s ease forwards;
+}
+
+/* ========================================
+   GALAXY SECTION
+   ======================================== */
+
+.galaxy-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+}
+
+.name-container {
+    margin-bottom: 40px;
+}
+
+.particle-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    font-weight: 700;
+    background: linear-gradient(135deg, var(--neon-pink), var(--cosmic-purple), var(--soft-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    text-shadow: 0 0 50px rgba(255, 0, 110, 0.5);
+    animation: glow 3s ease-in-out infinite;
+}
+
+.galaxy-subtitle {
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-weight: 300;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeInUp 1s ease 0.5s forwards;
+}
+
+.scroll-indicator {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-align: center;
+    opacity: 0;
+    animation: fadeIn 1s ease 1s forwards;
+}
+
+.scroll-indicator span {
+    font-size: 0.9rem;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.scroll-arrow {
+    font-size: 1.5rem;
+    animation: bounce 2s ease-in-out infinite;
+}
+
+/* ========================================
+   HEART SECTION
+   ======================================== */
+
+.heart-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+}
+
+.heart-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    animation: pulse 2s ease-in-out infinite;
+}
+
+/* ========================================
+   RING SECTION
+   ======================================== */
+
+.ring-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+}
+
+.ring-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 600;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.ring-click-hint {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+    color: var(--soft-gold);
+    animation: glow 2s ease-in-out infinite;
+}
+
+/* ========================================
+   LETTER SECTION
+   ======================================== */
+
+.letter-content {
+    position: relative;
+    z-index: 10;
+    padding: 20px;
+    width: 100%;
+    max-width: 800px;
+}
+
+.letter-panel {
+    background: var(--glass-bg);
+    backdrop-filter: blur(30px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: clamp(30px, 5vw, 60px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.letter-text {
+    font-size: clamp(1rem, 2.5vw, 1.3rem);
+    line-height: 2;
+    font-weight: 300;
+    text-align: left;
+}
+
+/* ========================================
+   UNLOCK SECTION
+   ======================================== */
+
+.unlock-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+}
+
+/* ========================================
+   FINAL SECTION
+   ======================================== */
+
+.final-content {
+    position: relative;
+    z-index: 10;
+    text-align: center;
+    padding: 20px;
+}
+
+.final-message {
+    opacity: 0;
+    animation: fadeInUp 2s ease forwards;
+}
+
+.final-name {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 7vw, 5rem);
+    font-weight: 700;
+    margin-bottom: 40px;
+    background: linear-gradient(135deg, var(--neon-pink), var(--soft-gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.final-text {
+    font-size: clamp(1.5rem, 4vw, 2.5rem);
+    line-height: 2;
+    margin-bottom: 60px;
+    font-weight: 300;
+}
+
+.final-wishes {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.3rem, 3vw, 2rem);
+    font-weight: 600;
+    color: var(--soft-gold);
+    animation: glow 3s ease-in-out infinite;
+}
+
+/* ========================================
+   UTILITY CLASSES
+   ======================================== */
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================
+   ANIMATIONS
+   ======================================== */
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+}
+
+@keyframes glow {
+    0%, 100% {
+        text-shadow: 0 0 20px rgba(255, 0, 110, 0.5),
+                     0 0 40px rgba(139, 92, 246, 0.3);
+    }
+    50% {
+        text-shadow: 0 0 30px rgba(255, 0, 110, 0.8),
+                     0 0 60px rgba(139, 92, 246, 0.5);
+    }
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05);
+    }
+}
+
+@keyframes bounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* ========================================
+   RESPONSIVE ADJUSTMENTS
+   ======================================== */
+
+@media (max-width: 768px) {
+    .scroll-indicator {
+        bottom: 20px;
+    }
+    
+    .letter-panel {
+        padding: 30px 20px;
+    }
+    
+    .gate-content,
+    .galaxy-content,
+    .heart-content,
+    .ring-content,
+    .unlock-content,
+    .final-content {
+        padding: 20px 15px;
+    }
+}
+
+@media (max-width: 480px) {
+    .cosmic-button {
+        padding: 15px 35px;
+    }
+    
+    #date-input {
+        padding: 15px 20px;
+    }
+}
